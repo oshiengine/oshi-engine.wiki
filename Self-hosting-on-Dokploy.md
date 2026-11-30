@@ -70,7 +70,7 @@ The engine updates itself inside the volume. Modules update on their own by defa
 
 Redeploying with a newer image also updates the core. Both ways take a backup first and roll back if the new version does not start. Backups are in the volume under `/data/backups`.
 
-`OSHI_IMAGE_TAG` picks the image: `stable` (default), `beta`, or a version such as `0.8.0`.
+`OSHI_IMAGE_TAG` picks the image: `stable` (default), `beta`, or a version such as `0.8.2`.
 
 The image package on GitHub's registry may still be private while the project is young; if `docker pull` is denied, build it from a checkout with `docker/build-local.sh`.
 
