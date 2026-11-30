@@ -11,7 +11,7 @@ In your Dokploy project, add a Compose service:
 
 | Compose path | What you get |
 |---|---|
-| `./docker-compose.yml` | the engine with web chat, novel mode and the settings UI |
+| `./docker-compose.yml` | the engine with web chat (with its themes, stickers and photo and voice messages), novel mode and the settings UI |
 | `./docker-compose-lite.yml` | the engine only, managed with the CLI or the API |
 | `./docker-compose-full.yml` | every first-party module, plus SearXNG and a headless Chrome so she can search the web |
 
@@ -44,6 +44,8 @@ A value set here wins over the settings UI and shows there with a lock. Leave ou
 
 Module settings work the same way, as `OSHI_MODULE_<ID>__<KEY>`. For Telegram: `OSHI_MODULE_TELEGRAM__BOT_TOKEN=123456:ABC...`.
 
+Who can create an account in the web chat is `OSHI_AUTH__SIGNUP`: `invite` (default, with a code from the Access view), `open` or `off`.
+
 ## 3. Domain
 
 In the Domains tab, add your domain to the `engine` service, port `7420`, with HTTPS on. Chat is at `/`, novel mode at `/novel`, settings at `/settings`.
@@ -68,7 +70,9 @@ The engine updates itself inside the volume. Modules update on their own by defa
 
 Redeploying with a newer image also updates the core. Both ways take a backup first and roll back if the new version does not start. Backups are in the volume under `/data/backups`.
 
-`OSHI_IMAGE_TAG` picks the image: `stable` (default), `beta`, or a version such as `0.6.0`.
+`OSHI_IMAGE_TAG` picks the image: `stable` (default), `beta`, or a version such as `0.8.0`.
+
+The image package on GitHub's registry may still be private while the project is young; if `docker pull` is denied, build it from a checkout with `docker/build-local.sh`.
 
 ## Backups and the CLI
 
