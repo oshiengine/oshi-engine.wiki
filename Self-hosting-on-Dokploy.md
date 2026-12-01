@@ -48,7 +48,7 @@ Who can create an account in the web chat is `OSHI_AUTH__SIGNUP`: `invite` (defa
 
 ## 3. Domain
 
-In the Domains tab, add your domain to the `engine` service, port `7420`, with HTTPS on. Chat is at `/`, novel mode at `/novel`, settings at `/settings`.
+In the Domains tab, add your domain to the `oshi-engine` service, port `7420`, with HTTPS on. Chat is at `/`, novel mode at `/novel`, settings at `/settings`.
 
 To give a part its own domain, add that domain to the same service and port, then set the matching variable: `OSHI_CHAT_URL`, `OSHI_NOVEL_URL` or `OSHI_SETTINGS_URL`.
 
@@ -70,6 +70,8 @@ The engine updates itself inside the volume. Modules update on their own by defa
 
 Redeploying with a newer image also updates the core. Both ways take a backup first and roll back if the new version does not start. Backups are in the volume under `/data/backups`.
 
+Until 0.9.0 the service was called `engine`. If your Domains tab still lists `engine`, change each domain to `oshi-engine` before you deploy again; Dokploy stops the deploy when a domain names a service the compose file does not have. The data volume stays the same.
+
 `OSHI_IMAGE_TAG` picks the image: `stable` (default), `beta`, or a version such as `0.8.2`.
 
 The image package on GitHub's registry may still be private while the project is young; if `docker pull` is denied, build it from a checkout with `docker/build-local.sh`.
@@ -81,16 +83,16 @@ Everything lives in the `oshi-data` volume, so Dokploy's volume backups cover it
 The CLI is in the container and already has an owner key:
 
 ```sh
-docker compose exec engine oshi status
-docker compose exec engine oshi module list
-docker compose exec engine oshi login add alice --level admin
+docker compose exec oshi-engine oshi status
+docker compose exec oshi-engine oshi module list
+docker compose exec oshi-engine oshi login add alice --level admin
 ```
 
 In Dokploy, the service's terminal runs the same commands.
 
 ## Without Dokploy
 
-Copy a compose file and `.env.example` (as `.env`) to a directory, fill in `.env`, and run `docker compose up -d`. The compose files only `expose` port 7420 for a reverse proxy. To reach the engine from the same machine, add this to the `engine` service:
+Copy a compose file and `.env.example` (as `.env`) to a directory, fill in `.env`, and run `docker compose up -d`. The compose files only `expose` port 7420 for a reverse proxy. To reach the engine from the same machine, add this to the `oshi-engine` service:
 
 ```yaml
     ports:
